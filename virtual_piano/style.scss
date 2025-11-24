@@ -1,0 +1,102 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+html,
+body {
+    height: 100%;
+    width: 100%;
+}
+
+@mixin basicProperties($height, $width, $bgColor) {
+    height: $height;
+    width: $width;
+    background-color: $bgColor;
+}
+
+@mixin borderBottomRadius() {
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px
+}
+
+main {
+
+    @include basicProperties(100%, 100%, transparent);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(120deg, #0b0f18 0%, #1c2738 50%, #0a0e16 100%);
+
+
+    h1 {
+        font-size: 4rem;
+        color: white;
+        text-shadow: 2px 3px 5px black;
+
+        span {
+            text-shadow: none;
+            color: transparent;
+            -webkit-text-stroke: 2px yellowgreen;
+        }
+    }
+
+
+    .piano {
+        @include basicProperties(400px, 100%, rgb(18, 17, 17));
+        padding: 30px 20px 30px 40px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        overflow-x: auto;
+        box-shadow: 2px 3px 5px yellowgreen;
+
+        .two-pad-container,
+        .three-pad-container {
+            @include basicProperties(100%, _, transparent);
+            display: flex;
+            flex-shrink: 0;
+
+            .keypads {
+                @include basicProperties(100%, 70px, white);
+                @include borderBottomRadius();
+                border: 1px solid black;
+                position: relative;
+                box-shadow: 2px 3px 10px rgb(134, 225, 65);
+
+                .black-pad {
+                    @include basicProperties(60%, 60px, black);
+                    @include borderBottomRadius();
+                    box-shadow: 2px 3px 10px;
+                    position: absolute;
+                    left: 50%;
+                    z-index: 1;
+                }
+
+                .black-pad:hover {
+                    background-color: #222;
+                }
+            }
+
+            .keypads:hover {
+                background-color: rgb(209, 207, 207);
+            }
+
+            .keypads:has(.black-pad:hover):hover {
+                background-color: white;
+            }
+        }
+    }
+
+    footer {
+        @include basicProperties(35px, 100%, transparent);
+        text-align: center;
+        color: white;
+        font-size: 0.9rem;
+        font-family: 'Montserrat', sans-serif;
+    }
+
+}
